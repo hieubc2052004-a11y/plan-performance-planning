@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kế Hoạch Campaign 30Shine — Tài liệu tổng hợp</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #F97316;
+    --orange-light: #FFF7ED;
+    --orange-dark: #C2410C;
+    --dark: #1E293B;
+    --dark2: #334155;
+    --grey: #64748B;
+    --grey-light: #F1F5F9;
+    --white: #FFFFFF;
+    --green: #16A34A;
+    --green-light: #DCFCE7;
+    --yellow: #D97706;
+    --yellow-light: #FEF9C3;
+    --red: #DC2626;
+    --red-light: #FEE2E2;
+    --blue: #2563EB;
+    --blue-light: #EFF6FF;
+    --sidebar-w: 260px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--grey-light);
+    color: var(--dark);
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  /* ── HEADER ── */
+  .doc-header {
+    background: linear-gradient(135deg, var(--dark) 0%, #2D3F5B 100%);
+    color: white;
+    padding: 32px 40px;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,0,0,.3);
+  }
+  .doc-header h1 { font-size: 18px; font-weight: 700; letter-spacing: -.3px; }
+  .doc-header h1 span { color: var(--orange); }
+  .doc-header .meta { font-size: 11px; color: #94A3B8; margin-top: 3px; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: fixed;
+    top: 80px; left: 0; bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--dark);
+    overflow-y: auto;
+    padding: 20px 0;
+    z-index: 50;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--dark2); border-radius: 2px; }
+
+  .nav-section { padding: 6px 20px 2px; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; color: #475569; text-transform: uppercase; }
+  .sidebar a {
+    display: block;
+    padding: 7px 20px;
+    color: #94A3B8;
+    text-decoration: none;
+    font-size: 12.5px;
+    border-left: 3px solid transparent;
+    transition: all .15s;
+  }
+  .sidebar a:hover, .sidebar a.active {
+    color: white;
+    background: rgba(255,255,255,.05);
+    border-left-color: var(--orange);
+  }
+  .sidebar a .num { color: var(--orange); font-weight: 700; margin-right: 5px; }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    margin-left: var(--sidebar-w);
+    margin-top: 80px;
+    padding: 32px 40px;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #weekly-action { order: -2; }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 48px; }
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--orange);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .sec-num {
+    background: var(--orange);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .sub-title { font-size: 15px; font-weight: 700; color: var(--dark); margin: 24px 0 12px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .card-header {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-header .camp-num {
+    background: var(--orange);
+    color: white;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .card-header h3 { font-size: 15px; font-weight: 700; }
+  .card-body { padding: 20px; }
+
+  /* ── INSIGHT BOX ── */
+  .insight-box {
+    background: var(--orange-light);
+    border-left: 4px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+  }
+  .insight-box strong { color: var(--orange-dark); }
+
+  /* ── CPP TARGET ── */
+  .cpp-target {
+    background: linear-gradient(135deg, var(--dark) 0%, #2D3F5B 100%);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cpp-target .cpp-label { color: #94A3B8; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; flex-shrink: 0; }
+  .cpp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    color: white;
+    font-weight: 600;
+  }
+  .cpp-badge .ch-icon { font-size: 10px; }
+  .cpp-badge.fb { border-color: #4267B2; background: rgba(66,103,178,.25); }
+  .cpp-badge.gg { border-color: #EA4335; background: rgba(234,67,53,.25); }
+  .cpp-badge.tt { border-color: #010101; background: rgba(255,255,255,.08); }
+  .cpp-note { color: #64748B; font-size: 11px; margin-top: 6px; width: 100%; }
+
+  /* ── TABLES ── */
+  .tbl-wrap { overflow-x: auto; margin: 12px 0; border-radius: 8px; border: 1px solid #E2E8F0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--dark);
+    color: white;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  td { padding: 8px 14px; border-bottom: 1px solid #F1F5F9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #FAFAFA; }
+  tr:hover td { background: #F0F7FF; }
+
+  .tag-good { background: var(--green-light); color: var(--green); padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .tag-ok { background: var(--yellow-light); color: var(--yellow); padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .tag-warn { background: #FFF3CD; color: #856404; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .tag-bad { background: var(--red-light); color: var(--red); padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+  /* ── CHANNEL BLOCKS ── */
+  .channels { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 14px 0; }
+  .channel-block { border-radius: 8px; padding: 12px 14px; border: 1px solid; }
+  .channel-block.fb { background: #EEF2FF; border-color: #C7D2FE; }
+  .channel-block.gg { background: #FFF1F0; border-color: #FECACA; }
+  .channel-block.tt { background: #F5F3FF; border-color: #DDD6FE; }
+  .channel-block h4 { font-size: 12px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .channel-block.fb h4 { color: #4F46E5; }
+  .channel-block.gg h4 { color: #DC2626; }
+  .channel-block.tt h4 { color: #7C3AED; }
+  .channel-block ul { margin: 0; padding-left: 16px; }
+  .channel-block li { font-size: 12.5px; color: var(--dark2); margin-bottom: 3px; }
+
+  /* ── KPI SCALE ── */
+  .cpp-scale { margin: 16px 0; }
+  .scale-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .scale-bar { height: 20px; border-radius: 4px; min-width: 60px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: white; }
+  .scale-bar.s4 { background: var(--green); width: 120px; }
+  .scale-bar.s3 { background: #84CC16; width: 100px; }
+  .scale-bar.s2 { background: var(--yellow); width: 80px; }
+  .scale-bar.s1 { background: var(--red); width: 60px; }
+  .scale-label { font-size: 12.5px; color: var(--dark2); }
+  .scale-action { font-size: 11.5px; color: var(--grey); margin-left: auto; }
+
+  /* ── INFO BOXES ── */
+  .info-box { background: var(--blue-light); border-left: 4px solid var(--blue); border-radius: 0 8px 8px 0; padding: 11px 15px; margin: 12px 0; font-size: 13px; color: #1E3A8A; }
+  .warn-box { background: var(--yellow-light); border-left: 4px solid var(--yellow); border-radius: 0 8px 8px 0; padding: 11px 15px; margin: 12px 0; font-size: 13px; color: #92400E; }
+  .danger-box { background: var(--red-light); border-left: 4px solid var(--red); border-radius: 0 8px 8px 0; padding: 11px 15px; margin: 12px 0; font-size: 13px; color: #7F1D1D; }
+  .success-box { background: var(--green-light); border-left: 4px solid var(--green); border-radius: 0 8px 8px 0; padding: 11px 15px; margin: 12px 0; font-size: 13px; color: #14532D; }
+
+  /* ── USP ── */
+  .usp-block {
+    background: linear-gradient(135deg, var(--dark) 0%, #2D3F5B 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .usp-block h3 { font-size: 20px; font-weight: 800; color: var(--orange); margin-bottom: 12px; }
+  .usp-block ul { padding-left: 20px; }
+  .usp-block li { margin-bottom: 6px; font-size: 14px; color: #CBD5E1; }
+  .usp-block .usp-cta { background: var(--orange); color: white; border-radius: 8px; padding: 12px 16px; margin-top: 16px; font-size: 14px; font-weight: 700; text-align: center; }
+
+  /* ── GAP PRIORITIES ── */
+  .priority-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+  .priority-num { background: var(--red); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; flex-shrink: 0; }
+  .priority-content h4 { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+  .priority-content p { font-size: 13px; color: var(--dark2); }
+
+  /* ── KEYWORD CHIPS ── */
+  .kw-chip { display: inline-block; background: var(--dark); color: #E2E8F0; border-radius: 4px; padding: 2px 8px; font-family: monospace; font-size: 12px; margin: 2px; }
+
+  /* ── REGION TIERS ── */
+  .tier-badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .tier-1 { background: #FFF7ED; color: var(--orange); border: 1px solid var(--orange); }
+  .tier-2 { background: var(--yellow-light); color: var(--yellow); border: 1px solid var(--yellow); }
+  .tier-3 { background: #F0F9FF; color: var(--blue); border: 1px solid var(--blue); }
+
+  /* ── BASELINE STATS ── */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin: 16px 0; }
+  .stat-card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 8px; padding: 14px; text-align: center; }
+  .stat-card .val { font-size: 22px; font-weight: 800; color: var(--orange); }
+  .stat-card .lbl { font-size: 11px; color: var(--grey); margin-top: 4px; }
+  .stat-card.good .val { color: var(--green); }
+  .stat-card.warn .val { color: var(--yellow); }
+  .stat-card.bad .val { color: var(--red); }
+
+  /* ── FOOTER ── */
+  .doc-footer { margin-top: 60px; padding: 20px 0; text-align: center; color: var(--grey); font-size: 12px; border-top: 1px solid #E2E8F0; }
+
+  code { background: #F1F5F9; border-radius: 3px; padding: 1px 5px; font-family: monospace; font-size: 12px; }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 20px 16px; }
+    .doc-header { padding: 16px 20px; }
+    .channels { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="doc-header">
+  <div>
+    <h1><span>30Shine</span> — Kế Hoạch Campaign Tổng Hợp</h1>
+    <div class="meta">Cập nhật: 2026-05-29 &nbsp;|&nbsp; Nguồn data: Windsor.ai (Facebook · TikTok · Google Ads) &nbsp;|&nbsp; Bùi Thị Huế, Ads Performance</div>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <a href="#weekly-action" style="background:linear-gradient(90deg,rgba(249,115,22,.25),transparent);border-left-color:#F97316;color:white;font-weight:700;font-size:13px">W Kế hoạch tuần này</a>
+  <div style="height:1px;background:rgba(255,255,255,.08);margin:4px 12px 8px"></div>
+  <div class="nav-section">Tổng quan</div>
+  <a href="#san-pham"><span class="num">1</span> Sản phẩm lõi</a>
+  <a href="#data"><span class="num">2</span> Data có căn cứ</a>
+  <a href="#baseline"><span class="num">3</span> Baseline thực tế</a>
+  <a href="#content-pillars"><span class="num">C</span> Trụ cột content</a>
+  <a href="#weekly-action"><span class="num">W</span> Chạy tuần này</a>
+
+  <div class="nav-section" style="margin-top:12px">9 Chiến dịch</div>
+  <a href="#cd1"><span class="num">1</span> Nghỉ trưa</a>
+  <a href="#cd2"><span class="num">2</span> Tan tầm</a>
+  <a href="#cd3"><span class="num">3</span> Nắng nóng</a>
+  <a href="#cd4"><span class="num">4</span> Uốn Texture</a>
+  <a href="#cd5"><span class="num">5</span> Thera Studio</a>
+  <a href="#cd6"><span class="num">6</span> Tour thư giãn</a>
+  <a href="#cd7"><span class="num">7</span> Nâng cấp phong độ</a>
+  <a href="#cd8"><span class="num">8</span> Trẻ hoá SC</a>
+  <a href="#cd9"><span class="num">9</span> Ngứa tai</a>
+
+  <div class="nav-section" style="margin-top:12px">Đo lường</div>
+  <a href="#v4"><span class="num">V4</span> Setup kênh</a>
+  <a href="#kpi"><span class="num">KPI</span> Chỉ số & CPP</a>
+  <a href="#gap"><span class="num">!</span> Gap cần xử lý</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- SECTION 1 -->
+  <section class="section" id="san-pham">
+    <div class="section-title"><div class="sec-num">1</div> Sản phẩm lõi cần hiểu đúng</div>
+
+    <div class="usp-block">
+      <h3>Ghế gội 30Shine = Giường massage toàn thân</h3>
+      <ul>
+        <li>Khách nằm ngả hoàn toàn, được massage từ đầu → vai → gáy</li>
+        <li>Phòng gội riêng biệt, yên tĩnh, ánh sáng tối dịu như spa</li>
+        <li>Tách hoàn toàn khỏi khu vực cắt tóc — không phải ghế cắt tóc thông thường</li>
+      </ul>
+      <div class="usp-cta">⚡ Đây là USP mà 90% khách tiềm năng chưa biết — Mọi content phải làm lộ điều này ra</div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="section" id="data">
+    <div class="section-title"><div class="sec-num">2</div> Data có căn cứ — Data không có</div>
+
+    <div class="sub-title">✅ Có data thực tế (nguồn công cụ)</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Dữ liệu</th><th>Con số</th><th>Nguồn</th></tr>
+        <tr><td>30shine.com monthly visits</td><td><strong>96,800 lượt/tháng</strong></td><td>SimilarWeb</td></tr>
+        <tr><td>Top organic keywords</td><td>Tất cả branded: "30shine", "30 shine"…</td><td>SimilarWeb</td></tr>
+        <tr><td>Tổng keywords đang rank</td><td>436 keywords</td><td>SimilarWeb</td></tr>
+        <tr><td>Facebook VN CPM trung bình</td><td>$1.83 (~46,000 VND)</td><td>ADCostly</td></tr>
+        <tr><td>Facebook VN CTR trung bình</td><td>1.12%</td><td>ADCostly</td></tr>
+        <tr><td>TikTok CPM toàn cầu 2026</td><td>$4.80 (~120,000 VND)</td><td>Lebesgue</td></tr>
+        <tr><td>Vietnam male grooming market</td><td>$200 triệu USD</td><td>KenResearch</td></tr>
+        <tr><td>Brand awareness 30Shine</td><td>75% (gấp 3x Liem Barber 24%)</td><td>Simple Tech Investment</td></tr>
+        <tr><td>Mobile search tại VN</td><td>80% tất cả searches</td><td>AppLabX</td></tr>
+      </table>
+    </div>
+
+    <div class="warn-box" style="margin-top:16px">
+      <strong>❌ Không có — không thể tự tạo ra:</strong><br>
+      • Search volume từng keyword tiếng Việt → cần Google Keyword Planner<br>
+      • CPC cạnh tranh theo keyword cụ thể → cần Keyword Planner hoặc Ahrefs trả phí<br>
+      • Google Trends data chi tiết → API bị rate limit
+    </div>
+
+    <div class="info-box">
+      <strong>💡 Phát hiện quan trọng từ SimilarWeb:</strong> 30Shine rank 436 keywords nhưng <strong>tất cả top keywords đều branded</strong> ("30shine", "30 shine"…). Người chưa biết thương hiệu tìm "tiệm tóc nam gần đây" sẽ không tìm thấy 30Shine qua organic → <strong>Google Ads generic keywords có giá trị thực sự.</strong>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="section" id="baseline">
+    <div class="section-title"><div class="sec-num">3</div> Baseline thực tế 30Shine</div>
+    <div class="info-box">Nguồn: Windsor.ai — kéo data 30 ngày gần nhất (tháng 4–5/2026)</div>
+
+    <div class="sub-title">Facebook — Adsplus account 671545627449956</div>
+    <div class="stats-grid">
+      <div class="stat-card good"><div class="val">19,219đ</div><div class="lbl">CPP main campaign</div></div>
+      <div class="stat-card good"><div class="val">11.83x</div><div class="lbl">ROAS main campaign</div></div>
+      <div class="stat-card"><div class="val">1.70%</div><div class="lbl">CTR</div></div>
+      <div class="stat-card warn"><div class="val">7.23</div><div class="lbl">Frequency (đang cao)</div></div>
+      <div class="stat-card"><div class="val">27,489</div><div class="lbl">Lượt mua/30 ngày</div></div>
+      <div class="stat-card"><div class="val">19,398đ</div><div class="lbl">CPM</div></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Đánh giá</th><th>Campaign</th><th>Spend</th><th>Lượt mua</th><th>CPP</th><th>ROAS</th></tr>
+        <tr><td><span class="tag-good">TỐT</span></td><td>All . Purchase . Clip tốt nhất . Khánh</td><td>528M</td><td>27,489</td><td><strong>19,219 VND</strong></td><td>11.83x</td></tr>
+        <tr><td><span class="tag-good">TỐT</span></td><td>All . Salon . Location</td><td>0.7M</td><td>20</td><td>36,994 VND</td><td>6.32x</td></tr>
+        <tr><td><span class="tag-ok">OK</span></td><td>30Shine 177 DVB Thủ Đức - Relax</td><td>8.5M</td><td>70</td><td>121,041 VND</td><td>1.57x</td></tr>
+        <tr><td><span class="tag-warn">XEM LẠI</span></td><td>30Shine 29 HB - Reach SCB</td><td>11.5M</td><td>43</td><td>268,206 VND</td><td>1.07x</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">TikTok — BFI-S account 7628820059174518801</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Loại campaign</th><th>CPM</th><th>Avg play</th><th>Conversions</th><th>Ghi chú</th></tr>
+        <tr><td>View/Awareness (tháng 4)</td><td>15,256 VND</td><td>5–7 giây</td><td>0</td><td>Chỉ chạy view</td></tr>
+        <tr><td>View/Awareness (tháng 5)</td><td>~15,000 VND</td><td>6–7.3 giây</td><td>0</td><td>Tháng 5 play time tốt hơn</td></tr>
+      </table>
+    </div>
+    <div class="danger-box">⚠️ <strong>Gap lớn:</strong> TikTok BFI-S chưa có conversion/purchase campaign nào. $3,654/tháng, 6M impressions, 0 conversions đo được.</div>
+
+    <div class="sub-title">Google Ads — account 147-343-6035</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Campaign</th><th>Cost</th><th>CTR</th><th>CPC</th><th>Conversions</th><th>CPA</th><th>Loại conv</th></tr>
+        <tr><td><strong>Gội đầu giường massage</strong></td><td>2.5M</td><td><strong style="color:var(--green)">5.00%</strong></td><td><strong style="color:var(--green)">332 VND</strong></td><td><span class="tag-warn">0</span></td><td>—</td><td>Chưa tracking mua</td></tr>
+        <tr><td>HN Maps ĐIỀU TRA</td><td>8.5M</td><td>6.71%</td><td>1,057 VND</td><td>3,816</td><td>2,222 VND</td><td>Directions/Call</td></tr>
+        <tr><td>HCM Maps STAR</td><td>8.4M</td><td>6.86%</td><td>1,189 VND</td><td>3,376</td><td>2,486 VND</td><td>Directions/Call</td></tr>
+        <tr><td>HCM CẦN TỐI ƯU Maps</td><td>5.8M</td><td>4.28%</td><td>1,041 VND</td><td>2,661</td><td>2,195 VND</td><td>Directions/Call</td></tr>
+        <tr><td>PMax All</td><td>4.2M</td><td>3.97%</td><td>1,049 VND</td><td>492</td><td>8,580 VND</td><td>Mixed</td></tr>
+        <tr><td>NQ local (avg)</td><td>~3M</td><td>0.5–1%</td><td>2,300–4,000 VND</td><td>200–400</td><td>7,900–18,700 VND</td><td>Directions/Call</td></tr>
+      </table>
+    </div>
+    <div class="warn-box">⚠️ Google hiện chỉ track <strong>micro-conversion</strong> (click xem đường đi, gọi điện). Chưa có tracking lượt đặt lịch thực tế → CPP chưa đo được.</div>
+  </section>
+
+  <!-- CONTENT PILLARS -->
+  <section class="section" id="content-pillars">
+    <div class="section-title"><div class="sec-num">C</div> Trụ cột content Campaign — không chỉ ASMR/POV</div>
+
+    <div class="info-box">
+      <strong>Nguyên tắc creative:</strong> ASMR, POV, transition chỉ là format kéo attention. Campaign vẫn phải có đủ content bán hàng, content chứng minh, content hình ảnh và content remarketing để tạo chuyển đổi thực tế.
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Trụ cột</th><th>Vai trò trong funnel</th><th>Format cần sản xuất</th><th>Ví dụ triển khai</th></tr>
+        <tr><td><strong>1. Video bán hàng nói trực tiếp</strong></td><td>Chốt hiểu đúng USP và CTA đặt lịch</td><td>Founder/host/barber nói thẳng camera, 20–45s, có phụ đề lớn</td><td>"Anh em tưởng 30Shine chỉ cắt tóc, nhưng thật ra ghế gội là giường massage toàn thân. 45 phút nghỉ trưa là xong."</td></tr>
+        <tr><td><strong>2. Demonstration dịch vụ</strong></td><td>Cho khách thấy sản phẩm thật, giảm nghi ngờ</td><td>Quay quy trình, close-up giường massage, phòng gội, massage đầu-vai-gáy</td><td>Before: dân văn phòng mệt, tóc bết. During: nằm giường massage. After: tỉnh táo, tóc gọn.</td></tr>
+        <tr><td><strong>3. Social proof / review thật</strong></td><td>Tăng niềm tin trước khi đặt lịch</td><td>KOC, khách thật, UGC tại chi nhánh, review sau trải nghiệm</td><td>"Tôi vào để gội đầu, nhưng cảm giác giống đi spa nam 45 phút."</td></tr>
+        <tr><td><strong>4. Hình ảnh tĩnh & carousel</strong></td><td>Scale Facebook/remarketing, dễ đọc khi không bật âm thanh</td><td>Ảnh phòng gội, ảnh giường massage, ảnh before-after tóc, carousel 3–5 frame</td><td>Frame 1: "Nghỉ trưa 45 phút" → Frame 2: "Giường massage toàn thân" → Frame 3: "Gần văn phòng, không cần đặt lịch".</td></tr>
+        <tr><td><strong>5. Offer / local activation</strong></td><td>Đưa lý do đi ngay hôm nay</td><td>Poster chi nhánh, ad địa phương, bản đồ gần đây, khung giờ trống</td><td>"Chi nhánh cách bạn 700m, còn slot 11h30–13h30 hôm nay."</td></tr>
+        <tr><td><strong>6. Attention format</strong></td><td>Kéo reach, test hook mới</td><td>ASMR, POV, transition nắng nóng, reveal, split-screen</td><td>Dùng để mở phễu và tìm hook thắng, sau đó remarketing bằng video bán hàng và offer.</td></tr>
+        <tr><td><strong>7. FAQ / objection handling</strong></td><td>Gỡ rào cản trước booking</td><td>Video trả lời câu hỏi, ảnh text, comment reply video</td><td>"Có cần cắt tóc không?", "45 phút gồm gì?", "Có phòng riêng không?", "Giá bao nhiêu?"</td></tr>
+      </table>
+    </div>
+
+    <div class="success-box">
+      <strong>Mix tối thiểu mỗi campaign:</strong> 30% video bán hàng trực tiếp + 25% demonstration dịch vụ + 20% social proof/KOC + 15% hình ảnh/carousel + 10% ASMR/POV/transition để test attention.
+    </div>
+  </section>
+
+  <!-- WEEKLY ACTION PLAN -->
+  <section class="section" id="weekly-action">
+    <div class="section-title"><div class="sec-num">W</div> Kế hoạch chạy tuần này — Action theo campaign & kênh</div>
+
+    <div class="info-box">
+      <strong>Bảng chính của tuần này:</strong> đây là bảng ra quyết định theo tình hình media/ngân sách hiện tại. Chỉ scale campaign đã đủ tối thiểu 5 clip và có vai trò kênh rõ; campaign thiếu media thì không ép chạy full funnel.
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 20px;">
+      <div style="background:white;border-radius:10px;border:1px solid #E2E8F0;padding:16px;text-align:center;">
+        <div style="font-size:28px;font-weight:800;color:#F97316">9</div>
+        <div style="font-size:11px;color:#64748B;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Chiến dịch</div>
+      </div>
+      <div style="background:white;border-radius:10px;border:1px solid #E2E8F0;padding:16px;text-align:center;">
+        <div style="font-size:28px;font-weight:800;color:#2563EB">7</div>
+        <div style="font-size:11px;color:#64748B;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Campaign có spend</div>
+      </div>
+      <div style="background:white;border-radius:10px;border:1px solid #E2E8F0;padding:16px;text-align:center;">
+        <div style="font-size:28px;font-weight:800;color:#16A34A">3</div>
+        <div style="font-size:11px;color:#64748B;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Kênh ads</div>
+      </div>
+      <div style="background:white;border-radius:10px;border:1px solid #E2E8F0;padding:16px;text-align:center;">
+        <div style="font-size:28px;font-weight:800;color:#DC2626">25.5M</div>
+        <div style="font-size:11px;color:#64748B;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Ngân sách/ngày</div>
+      </div>
+    </div>
+
+    <div style="background:white;border-radius:10px;border:1px solid #E2E8F0;padding:20px;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px;">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#1E293B;margin-bottom:6px">Phân bổ ngân sách / ngày theo kênh</div>
+          <div style="display:flex;gap:16px;font-size:11px;">
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;background:#1877F2;border-radius:2px;display:inline-block"></span>Facebook: 14.2M</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;background:#010101;border-radius:2px;display:inline-block"></span>TikTok: 9.0M</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;background:#EA4335;border-radius:2px;display:inline-block"></span>Google: 2.05M</span>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#64748B;text-align:right">Tổng: <strong style="color:#1E293B">25,502,500/ngày</strong></div>
+      </div>
+
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span style="font-weight:600">CĐ1 Nghỉ trưa</span><span style="color:#64748B">2.525M</span></div>
+        <div style="display:flex;height:14px;border-radius:4px;overflow:hidden;background:#E2E8F0">
+          <div title="Facebook 1.1M" style="background:#1877F2;width:43.6%"></div>
+          <div title="TikTok 1.2M" style="background:#010101;width:47.5%"></div>
+          <div title="Google 0.2M" style="background:#EA4335;width:7.9%"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span style="font-weight:600">CĐ2 Tan tầm</span><span style="color:#64748B">0</span></div>
+        <div style="height:14px;border-radius:4px;background:#E2E8F0"></div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span style="font-weight:600">CĐ3 Nắng nóng</span><span style="color:#64748B">252.5K</span></div>
+        <div style="display:flex;height:14px;border-radius:4px;overflow:hidden;background:#E2E8F0">
+          <div title="Google 250K" style="background:#EA4335;width:99%"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span style="font-weight:600">CĐ4 Uốn Texture</span><span style="color:#64748B">5.05M</span></div>
+        <div style="display:flex;height:14px;border-radius:4px;overflow:hidden;background:#E2E8F0">
+          <div title="Facebook 2.6M" style="background:#1877F2;width:51.5%"></div>
+          <div title="TikTok 2.4M" style="background:#010101;width:47.5%"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span style="font-weight:600">CĐ5 Thera Studio</span><span style="color:#64748B">1.2625M</span></div>
+        <div style="display:flex;height:14px;border-radius:4px;overflow:hidden;background:#E2E8F0">
+          <div title="Facebook 650K" style="background:#1877F2;width:51.5%"></div>
+          <div title="TikTok 600K" style="background:#010101;width:47.5%"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span style="font-weight:600">CĐ6 Tour thư giãn</span><span style="color:#64748B">7.575M</span></div>
+        <div style="display:flex;height:14px;border-radius:4px;overflow:hidden;background:#E2E8F0">
+          <div title="Facebook 4.1M" style="background:#1877F2;width:54.1%"></div>
+          <div title="TikTok 2.4M" style="background:#010101;width:31.7%"></div>
+          <div title="Google 1.0M" style="background:#EA4335;width:13.2%"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span style="font-weight:600">CĐ7 Nâng cấp phong độ</span><span style="color:#64748B">5.05M</span></div>
+        <div style="display:flex;height:14px;border-radius:4px;overflow:hidden;background:#E2E8F0">
+          <div title="Facebook 3.6M" style="background:#1877F2;width:71.3%"></div>
+          <div title="TikTok 1.2M" style="background:#010101;width:23.8%"></div>
+          <div title="Google 200K" style="background:#EA4335;width:4%"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span style="font-weight:600">CĐ8 Trẻ hoá SC</span><span style="color:#64748B">2.525M</span></div>
+        <div style="display:flex;height:14px;border-radius:4px;overflow:hidden;background:#E2E8F0">
+          <div title="Facebook 1.1M" style="background:#1877F2;width:43.6%"></div>
+          <div title="TikTok 1.2M" style="background:#010101;width:47.5%"></div>
+          <div title="Google 200K" style="background:#EA4335;width:7.9%"></div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span style="font-weight:600">CĐ9 Ngứa tai</span><span style="color:#64748B">1.2625M</span></div>
+        <div style="display:flex;height:14px;border-radius:4px;overflow:hidden;background:#E2E8F0">
+          <div title="Facebook 1.05M" style="background:#1877F2;width:83.2%"></div>
+          <div title="Google 200K" style="background:#EA4335;width:15.8%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title">Tình hình hiện tại cần ra quyết định</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Nhóm</th><th>Campaign</th><th>Quyết định hiện tại</th><th>Lý do</th></tr>
+        <tr><td><span class="tag-good">Scale chính</span></td><td>Tour du lịch thư giãn 45 phút</td><td>Chạy full funnel 3 kênh, ngân sách lớn nhất tuần</td><td>Media mạnh nhất: KOC 12, thương hiệu 11, salon 14. Đủ để test nhiều hook và retarget.</td></tr>
+        <tr><td><span class="tag-good">Scale phụ</span></td><td>Uốn Texture · Nâng cấp phong độ · Nghỉ trưa</td><td>Chạy chuyển đổi có kiểm soát</td><td>Đủ asset hoặc có intent rõ. Đây là nhóm có khả năng tạo booking/lead trong tuần.</td></tr>
+        <tr><td><span class="tag-ok">Test hẹp</span></td><td>Thera Studio · Trẻ hoá SC · Ngứa tai</td><td>Chạy nhỏ/remarketing/địa phương, không scale rộng</td><td>Thông điệp cần đúng ngữ cảnh: HN premium, nhóm tuổi lớn, hoặc add-on sau dịch vụ.</td></tr>
+        <tr><td><span class="tag-warn">Chưa đủ điều kiện</span></td><td>Nắng nóng · Đổi cách tan tầm</td><td>Nắng nóng chỉ test Google nhỏ; Tan tầm chưa chạy paid</td><td>Thiếu media tối thiểu hoặc chưa đủ biến thể creative để test social.</td></tr>
+      </table>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <tr>
+          <th>Campaign</th>
+          <th>Media hiện có</th>
+          <th>Tình trạng</th>
+          <th>Khu vực đánh</th>
+          <th>Ngân sách/ngày</th>
+          <th>Action tuần này</th>
+          <th>FB</th>
+          <th>TikTok</th>
+          <th>Google</th>
+          <th>Action tiếp theo</th>
+        </tr>
+        <tr>
+          <td><strong>Nghỉ trưa xả stress 45 phút</strong></td>
+          <td>KOC nói: 0<br>Thương hiệu nói: 1<br>Salon nói: 9</td>
+          <td><span class="tag-good">Đủ</span></td>
+          <td>HCM Q1 · Q4 · Q7 · Q8<br><span style="font-size:11px;color:var(--grey)">Radius 1.5km quanh cụm văn phòng</span></td>
+          <td><strong>2,525,000</strong><br><span style="font-size:11px;color:var(--grey)">10% tổng budget</span></td>
+          <td>Chạy ngay. Đây là tuyến có USP rõ nhất và đã có tín hiệu Google "gội đầu giường massage". Ưu tiên test hook nghỉ trưa + giường massage + gần văn phòng.</td>
+          <td><span class="tag-good">Chạy</span><br>1,100,000/ngày. Purchase/lead, radius 1.5km khu văn phòng, 10h–13h30.</td>
+          <td><span class="tag-good">Chạy</span><br>1,200,000/ngày. Chạy mix demo + host nói trực tiếp; ASMR chỉ là 1 nhánh hook.</td>
+          <td><span class="tag-good">Chạy</span><br>200,000/ngày. Search/Maps keyword "gội đầu giường massage", "massage đầu gần đây".</td>
+          <td>Bổ sung 2–3 clip KOC/khách thật trong khung 11h30–13h để tăng social proof.</td>
+        </tr>
+        <tr>
+          <td><strong>Đổi cách tan tầm</strong></td>
+          <td>KOC nói: 0<br>Thương hiệu nói: 2<br>Salon nói: 2</td>
+          <td><span class="tag-warn">Thiếu 1</span></td>
+          <td>Toàn quốc<br><span style="font-size:11px;color:var(--grey)">Chỉ bật sau khi đủ media</span></td>
+          <td><strong>0</strong></td>
+          <td>Chưa chạy paid tuần này. Tuyến có insight tốt nhưng thiếu tối thiểu 5 clip và chưa có bằng chứng kênh.</td>
+          <td><span class="tag-bad">Chưa chạy</span><br>Không đẩy FB khi chưa có đủ biến thể hook tan tầm/gia đình/kẹt xe.</td>
+          <td><span class="tag-bad">Chưa chạy</span><br>TikTok cần storytelling 30–45s, hiện chưa đủ asset để test.</td>
+          <td><span class="tag-bad">Chưa chạy</span><br>Search intent chưa rõ bằng nghỉ trưa/nắng nóng.</td>
+          <td>Sản xuất thêm 1–3 clip: 1 video bán hàng trực tiếp, 1 split-screen kẹt xe, 1 KOC góc nhìn "về nhà dễ chịu hơn". Chạy sau khi đủ asset.</td>
+        </tr>
+        <tr>
+          <td><strong>Nắng nóng</strong></td>
+          <td>KOC nói: 0<br>Thương hiệu nói: 3<br>Salon nói: 0</td>
+          <td><span class="tag-warn">Thiếu 2</span></td>
+          <td>HCM Q1/Q4/Q7/Q8 · An Giang<br>Thanh Hoá · Vinh · Bắc Ninh theo mùa nóng</td>
+          <td><strong>252,500</strong><br><span style="font-size:11px;color:var(--grey)">1% tổng budget</span></td>
+          <td>Không chạy social rộng. Chỉ test intent nhỏ trên Google và chuẩn bị asset cho ngày nóng &gt;35°C.</td>
+          <td><span class="tag-bad">Chưa chạy</span><br>Thiếu salon/demo clip nên FB dễ thành awareness yếu.</td>
+          <td><span class="tag-bad">Chưa chạy</span><br>Transition cần 3–5 biến thể; hiện chưa đủ để A/B test.</td>
+          <td><span class="tag-ok">Test nhỏ</span><br>250,000/ngày. Chạy keyword nắng nóng/gội mát/uốn texture mùa hè ở HCM/miền Trung.</td>
+          <td>Quay thêm 2 clip tại salon: ngoài trời nóng → vào phòng gội mát; tóc bết/mồ hôi → gội sạch + massage.</td>
+        </tr>
+        <tr>
+          <td><strong>Uốn Texture sợ tóc mỏng/già</strong></td>
+          <td>KOC nói: 3<br>Thương hiệu nói: 2<br>Salon nói: 4</td>
+          <td><span class="tag-good">Đủ</span></td>
+          <td>Toàn quốc<br><span style="font-size:11px;color:var(--grey)">Ưu tiên nhóm nam 35–55</span></td>
+          <td><strong>5,050,000</strong><br><span style="font-size:11px;color:var(--grey)">20% tổng budget</span></td>
+          <td>Chạy mạnh có kiểm soát. Tuyến có đủ KOC + salon proof, phù hợp bán problem/solution.</td>
+          <td><span class="tag-good">Chạy</span><br>2,600,000/ngày. Nam 35–55, lookalike khách uốn, creative before-after tự nhiên.</td>
+          <td><span class="tag-ok">Chạy hạn chế</span><br>2,400,000/ngày. Target hẹp 35–55, chỉ dùng KOC thật, không dùng trend quá trẻ.</td>
+          <td><span class="tag-warn">Chưa ưu tiên</span><br>Chưa phân ngân sách tuần này; setup keyword để bật sau.</td>
+          <td>Chuẩn bị Google Search nhóm "tóc mỏng nam", "uốn texture tóc mỏng", "kiểu tóc che hói".</td>
+        </tr>
+        <tr>
+          <td><strong>Concept Thera Studio</strong></td>
+          <td>KOC nói: 0<br>Thương hiệu nói: 5<br>Salon nói: 0</td>
+          <td><span class="tag-good">Đủ</span></td>
+          <td>Hà Nội only<br><span style="font-size:11px;color:var(--grey)">Chi nhánh có Thera Studio</span></td>
+          <td><strong>1,262,500</strong><br><span style="font-size:11px;color:var(--grey)">5% tổng budget</span></td>
+          <td>Chạy nhỏ tại Hà Nội để test premium positioning. Không scale quốc gia.</td>
+          <td><span class="tag-ok">Chạy hạn chế</span><br>650,000/ngày. HN only, premium/lifestyle interest, không dùng message đại trà.</td>
+          <td><span class="tag-ok">Chạy hạn chế</span><br>600,000/ngày. Dùng cinematic/lifestyle; đo save/share/comment hỏi địa chỉ.</td>
+          <td><span class="tag-bad">Chưa chạy</span><br>Search volume cho "Thera Studio" có thể thấp, chưa nên chia nhỏ ngân sách.</td>
+          <td>Bổ sung KOC lifestyle/interior tại HN và ảnh thật phòng/không gian để remarketing.</td>
+        </tr>
+        <tr>
+          <td><strong>Tour du lịch thư giãn 45 phút</strong></td>
+          <td>KOC nói: 12<br>Thương hiệu nói: 11<br>Salon nói: 14</td>
+          <td><span class="tag-good">Đủ</span></td>
+          <td>Toàn quốc<br><span style="font-size:11px;color:var(--grey)">Ưu tiên đô thị lớn và cụm còn công suất</span></td>
+          <td><strong>7,575,000</strong><br><span style="font-size:11px;color:var(--grey)">30% tổng budget</span></td>
+          <td>Campaign scale chính tuần này vì đủ media nhất. Chạy full funnel nhưng phải có video bán hàng/offer remarketing, không chỉ sensory.</td>
+          <td><span class="tag-good">Chạy mạnh</span><br>4,100,000/ngày. Conversion/Purchase, broad nam đô thị + retarget người xem video.</td>
+          <td><span class="tag-good">Chạy</span><br>2,400,000/ngày. Test KOC/review thật + video host nói lợi ích 45 phút.</td>
+          <td><span class="tag-good">Chạy</span><br>1,000,000/ngày. Search/Maps cho nhu cầu thư giãn, spa nam, gội đầu massage gần đây.</td>
+          <td>Mỗi 48h cắt creative theo watch time/CPP: giữ top 20%, refresh hook yếu, gom người xem video về FB/Google remarketing.</td>
+        </tr>
+        <tr>
+          <td><strong>Nâng cấp phong độ</strong></td>
+          <td>KOC nói: 10<br>Thương hiệu nói: 5<br>Salon nói: 2</td>
+          <td><span class="tag-good">Đủ</span></td>
+          <td>Toàn quốc<br><span style="font-size:11px;color:var(--grey)">Tăng theo dịp phỏng vấn, gặp khách, sự kiện</span></td>
+          <td><strong>5,050,000</strong><br><span style="font-size:11px;color:var(--grey)">20% tổng budget</span></td>
+          <td>Chạy như tuyến conversion thứ hai. Nội dung phải bán outcome: đi phỏng vấn, gặp khách, hẹn hò, sự kiện.</td>
+          <td><span class="tag-good">Chạy mạnh</span><br>3,600,000/ngày. FB phù hợp chuyển đổi vì thông điệp outcome rõ và audience rộng.</td>
+          <td><span class="tag-ok">Chạy hạn chế</span><br>1,200,000/ngày. Dùng before-after phong độ, KOC nói thật, không chạy quá cinematic.</td>
+          <td><span class="tag-ok">Test nhỏ</span><br>200,000/ngày. Keyword kiểu tóc nam, cắt tóc trước phỏng vấn/sự kiện.</td>
+          <td>Tách ad set theo occasion: phỏng vấn, gặp khách, hẹn hò, cuối tuần; đo nhóm nào ra CPP tốt.</td>
+        </tr>
+        <tr>
+          <td><strong>Trẻ hoá diện mạo SC</strong></td>
+          <td>KOC nói: 0<br>Thương hiệu nói: 5<br>Salon nói: 0</td>
+          <td><span class="tag-good">Đủ</span></td>
+          <td>Toàn quốc<br><span style="font-size:11px;color:var(--grey)">Nam 40–58, ưu tiên đô thị lớn</span></td>
+          <td><strong>2,525,000</strong><br><span style="font-size:11px;color:var(--grey)">10% tổng budget</span></td>
+          <td>Chạy nhưng cần thận trọng về creative. Không chỉ bán nhuộm/phủ bạc; bán combo tóc + chăm da để nhìn gọn gàng, sáng mặt, phong độ hơn.</td>
+          <td><span class="tag-good">Chạy</span><br>1,100,000/ngày. Nam 40–58, dùng hình ảnh trước/sau tinh tế.</td>
+          <td><span class="tag-ok">Chạy hạn chế</span><br>1,200,000/ngày. TikTok chỉ chạy nếu video có người thật 40+ nói chuyện tự nhiên.</td>
+          <td><span class="tag-ok">Test nhỏ</span><br>200,000/ngày. Keyword phủ bạc, chăm da nam 40+, trẻ hóa diện mạo nam, tóc bạc sớm.</td>
+          <td>Cần thêm 2–3 KOC/khách thật 40–55 tuổi có cả tóc bạc/da xỉn hoặc da mệt để tăng độ tin; tránh dùng model quá trẻ.</td>
+        </tr>
+        <tr>
+          <td><strong>Ngứa tai</strong></td>
+          <td>KOC nói: 0<br>Thương hiệu nói: 5<br>Salon nói: 4</td>
+          <td><span class="tag-good">Đủ</span></td>
+          <td>Remarketing toàn quốc + pilot HCM Q1/Q4/Q7/Q8, Thanh Hoá, Bắc Ninh, Vinh, An Giang</td>
+          <td><strong>1,262,500</strong><br><span style="font-size:11px;color:var(--grey)">5% tổng budget</span></td>
+          <td>Chạy như add-on/remarketing, không chạy cold TikTok tuần này. Mục tiêu là attach rate, không phải reach thuần.</td>
+          <td><span class="tag-ok">Remarketing</span><br>1,050,000/ngày. Retarget khách đã xem/gội/cắt, bán add-on vệ sinh tai.</td>
+          <td><span class="tag-bad">Không chạy paid</span><br>0/ngày. Tuần này ưu tiên FB remarketing + Google intent; TikTok chỉ dùng organic để kiểm tra hook trước khi phân ngân sách.</td>
+          <td><span class="tag-ok">Test nhỏ</span><br>200,000/ngày. Keyword "lấy ráy tai gần đây", "vệ sinh tai chuyên nghiệp".</td>
+          <td>Post organic 3–5 video demo sạch/professional. Chỉ boost nếu ≥10K views/video và comment hỏi địa chỉ đủ tốt.</td>
+        </tr>
+        <tr>
+          <td><strong>Tổng ngân sách ngày</strong></td>
+          <td colspan="3">9 campaign, trong đó 7 campaign có spend tuần này</td>
+          <td><strong>25,502,500</strong></td>
+          <td>FB: 14,200,000 · TikTok: 9,000,000 · Google: 2,050,000</td>
+          <td colspan="4">Theo dõi mỗi 48h: CPP/lead, CTR, hook rate 3s, video completion, comment hỏi địa chỉ, micro-conversion Google.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="warn-box">
+      <strong>Quy tắc quyết định kênh:</strong> Facebook là kênh chuyển đổi chính khi có offer/outcome rõ; TikTok chỉ chạy khi có đủ biến thể video và hook tự nhiên; Google chỉ chạy cho intent đã rõ hoặc near-me. Campaign thiếu asset thì action đúng là sản xuất thêm hoặc test nhỏ, không ép đủ 3 kênh.
+    </div>
+  </section>
+
+  <!-- SECTION 4: 9 CAMPAIGNS -->
+  <section class="section" id="v3">
+    <div class="section-title"><div class="sec-num">4</div> Kế hoạch 9 Chiến dịch — V3 (Có căn cứ)</div>
+
+    <div class="info-box">
+      <strong>Nguyên tắc keyword Google:</strong> Phân loại theo intent type — căn cứ là hành vi tìm kiếm, không phải volume.
+      Volume cần validate trong Keyword Planner, giữ lại từ ≥300 lượt/tháng.<br><br>
+      <span style="background:#1E293B;color:white;padding:2px 8px;border-radius:4px;font-size:11px;margin-right:4px">Near-me</span> Tìm chỗ gần, mobile-first, intent cao nhất &nbsp;
+      <span style="background:#1E293B;color:white;padding:2px 8px;border-radius:4px;font-size:11px;margin-right:4px">Problem</span> Có vấn đề, chưa biết giải pháp &nbsp;
+      <span style="background:#1E293B;color:white;padding:2px 8px;border-radius:4px;font-size:11px;margin-right:4px">Service</span> Đã biết dịch vụ, tìm nơi làm &nbsp;
+      <span style="background:#1E293B;color:white;padding:2px 8px;border-radius:4px;font-size:11px">Brand-defense</span> Bảo vệ khi người tìm tên đối thủ
+    </div>
+
+    <!-- CAMPAIGN 1 -->
+    <div class="card" id="cd1">
+      <div class="card-header">
+        <div class="camp-num">1</div>
+        <div>
+          <h3>Nghỉ trưa xả stress 45 phút</h3>
+          <div style="font-size:11px;color:#94A3B8;margin-top:2px">Nam văn phòng 24–40 tuổi · Bán kính 1.5km khu VP · 10h–13h30</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="insight-box">
+          <strong>Insight:</strong> Dân văn phòng không biết họ có thể nằm trên giường massage toàn thân trong phòng spa yên tĩnh, được massage đầu-vai-gáy, trong đúng 45 phút — thay vì ngủ gật tại bàn. <strong>Campaign bán giấc ngủ trưa chất lượng cao, không phải cắt tóc.</strong>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Ưu tiên</th><th>Khu vực</th></tr>
+            <tr><td><span class="tier-badge tier-1">Tier 1</span></td><td>Quận 1, 3, Bình Thạnh (HCM); Cầu Giấy, Đống Đa, Hoàn Kiếm (HN)</td></tr>
+            <tr><td><span class="tier-badge tier-2">Tier 2</span></td><td>Quận 7, Tân Bình, Gò Vấp (HCM); Thanh Xuân, Nam Từ Liêm (HN)</td></tr>
+            <tr><td><span class="tier-badge tier-3">Tier 3</span></td><td>Đà Nẵng - Hải Châu</td></tr>
+          </table>
+        </div>
+
+        <div class="sub-title" style="margin-top:14px">Blueprint Content</div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Loại</th><th>Nội dung</th></tr>
+            <tr><td><strong>Video thương hiệu</strong></td><td>Mở cảnh văn phòng 11h45 ồn ào → bước vào phòng gội tối, yên lặng → nằm giường massage, nhắm mắt → massage đầu vai → 12h30 bước ra tươi tỉnh. Không một cảnh cắt tóc nào. Tagline: <em>"Nghỉ trưa đúng nghĩa"</em></td></tr>
+            <tr><td><strong>Video bán hàng trực tiếp</strong></td><td>Host/barber nói thẳng camera: "Nếu anh làm văn phòng gần đây, 45 phút nghỉ trưa có thể nằm giường massage toàn thân, gội sạch, massage đầu-vai-gáy rồi quay lại làm việc. Không cần chờ cuối tuần."</td></tr>
+            <tr><td><strong>Ảnh/carousel</strong></td><td>Ảnh thật phòng gội + giường massage + bản đồ chi nhánh gần khu văn phòng. Carousel 4 frame: vấn đề 11h45 mệt → giường massage → tóc gọn/tỉnh táo → CTA đặt lịch/đi ngay.</td></tr>
+            <tr><td><strong>KOC</strong></td><td>Show căn phòng — giường massage, không gian tối. Script: "Tôi phát hiện ra cái này và không thể tin đây là tiệm tóc" — POV từ bước vào đến khi nằm xuống</td></tr>
+            <tr><td><strong>Seeding</strong></td><td>Group văn phòng HCM/HN, "mẹo sống Sài Gòn", Spiderum work-life balance. Format kiểu "phát hiện mới" không phải quảng cáo</td></tr>
+            <tr><td><strong>Tuyến tranh cãi</strong></td><td>"30Shine không phải tiệm tóc" → "Đàn ông đã có spa từ lâu mà không ai biết"</td></tr>
+            <tr><td><strong>Yếu tố bật lên</strong></td><td>Cơ chế "bí mật bị giấu" — content kiểu reveal, người xem muốn share cho bạn bè</td></tr>
+          </table>
+        </div>
+
+        <div class="channels">
+          <div class="channel-block gg">
+            <h4>🔍 Google Ads — 10h–13h</h4>
+            <ul>
+              <li>Search + Maps (extend từ CTR 6–7%)</li>
+              <li>Radius 1.5km quanh chi nhánh khu VP</li>
+            </ul>
+            <div style="margin-top:8px">
+              <span class="kw-chip">gội đầu giường massage</span>
+              <span class="kw-chip">gội đầu massage gần đây</span>
+              <span class="kw-chip">spa nam gần đây giờ trưa</span>
+              <span class="kw-chip">massage đầu cổ vai gáy gần đây</span>
+              <span class="kw-chip">tiệm gội đầu nằm giường</span>
+              <span class="kw-chip">gội đầu thư giãn [quận]</span>
+            </div>
+            <div class="success-box" style="margin-top:8px;font-size:11.5px">✅ "gội đầu giường massage" đã xác nhận: CTR 5%, CPC 332 VND</div>
+          </div>
+          <div class="channel-block tt">
+            <h4>📱 TikTok BFI-S — mix creative</h4>
+            <ul>
+              <li>40% direct sales/host nói thẳng USP + CTA</li>
+              <li>30% demo quy trình/phòng gội/giường massage</li>
+              <li>20% KOC/review thật</li>
+              <li>10% ASMR + POV để test attention</li>
+              <li>Target: Nam 24–40, interest Wellness, Văn phòng</li>
+              <li>KPI: Watch time >50%, Comment hỏi địa chỉ ≥20/video 48h</li>
+            </ul>
+          </div>
+          <div class="channel-block fb">
+            <h4>📘 Facebook</h4>
+            <ul>
+              <li>Nam 24–40, radius 1.5km chi nhánh VP</li>
+              <li>Interest: Office/Productivity/Health</li>
+              <li>Exclude: Khách đã mua</li>
+              <li>Giờ chạy: 10h–12h</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cpp-target">
+          <div class="cpp-label">CPP Target</div>
+          <span class="cpp-badge fb">📘 Facebook &lt; 35,000 VND</span>
+          <span class="cpp-badge gg">🔍 Google &lt; 60,000 VND</span>
+          <span class="cpp-badge tt">📱 TikTok &lt; 35,000 VND</span>
+          <div class="cpp-note">Google: sau khi cài conversion tracking đặt lịch | TikTok: sau khi setup Conversions campaign</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGN 2 -->
+    <div class="card" id="cd2">
+      <div class="card-header">
+        <div class="camp-num">2</div>
+        <div>
+          <h3>Đổi cách tan tầm</h3>
+          <div style="font-size:11px;color:#94A3B8;margin-top:2px">Nam đã có gia đình 28–45 tuổi · City-wide · 16h–20h</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="insight-box">
+          <strong>Insight:</strong> 17h kẹt xe → vào 30Shine 45 phút, nằm giường massage trong phòng yên tĩnh → đường thông, về nhà tươi tỉnh. <strong>Sản phẩm = buffer thông minh giữa công việc và gia đình.</strong>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Ưu tiên</th><th>Khu vực</th><th>Lý do</th></tr>
+            <tr><td><span class="tier-badge tier-1">Tier 1</span></td><td>HCM, HN toàn thành phố</td><td>Tắc đường chiều nặng nhất</td></tr>
+            <tr><td><span class="tier-badge tier-2">Tier 2</span></td><td>Đà Nẵng, Bình Dương</td><td>Đô thị lớn tiếp theo</td></tr>
+            <tr><td><span class="tier-badge tier-3">Tier 3</span></td><td>Tỉnh còn lại</td><td>Giảm bid, chạy rộng</td></tr>
+          </table>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:14px">
+          <table>
+            <tr><th>Loại</th><th>Nội dung</th></tr>
+            <tr><td><strong>Video thương hiệu</strong></td><td>Split-screen: Người A kẹt xe → về nhà bực. Người B vào 30Shine → giường massage → đường thông, về nhà con chạy ra. Không voiceover</td></tr>
+            <tr><td><strong>KOC</strong></td><td>(1) "Kể từ khi tôi làm điều này trước khi về nhà, vợ tôi nói tôi thay đổi" (2) "Tại sao tôi không về nhà thẳng sau tan làm"</td></tr>
+            <tr><td><strong>Seeding</strong></td><td>Group chồng/cha, Webtretho góc nhìn từ vợ: "Chồng ghé 30Shine trước khi về, thấy dễ chịu hơn hẳn"</td></tr>
+            <tr><td><strong>Tuyến tranh cãi</strong></td><td>"Đàn ông không cần về nhà thẳng sau giờ làm"</td></tr>
+            <tr><td><strong>Yếu tố bật lên</strong></td><td>Emotional reframe — bán "phiên bản tốt nhất khi bước vào nhà" → shareable cao</td></tr>
+          </table>
+        </div>
+
+        <div class="channels" style="margin-top:14px">
+          <div class="channel-block gg">
+            <h4>🔍 Google Ads — 16h–20h</h4>
+            <div style="margin-top:6px">
+              <span class="kw-chip">thư giãn sau giờ làm gần đây</span>
+              <span class="kw-chip">spa nam buổi chiều tối</span>
+              <span class="kw-chip">tiệm tóc mở đến 9 giờ tối</span>
+              <span class="kw-chip">massage cổ vai gáy gần đây</span>
+              <span class="kw-chip">cắt tóc tối muộn [thành phố]</span>
+              <span class="kw-chip">tiệm tóc không cần đặt lịch trước</span>
+            </div>
+          </div>
+          <div class="channel-block tt">
+            <h4>📱 TikTok BFI-S</h4>
+            <ul><li>Storytelling 30–45s</li><li>Không lộ brand trong 10s đầu</li></ul>
+          </div>
+          <div class="channel-block fb">
+            <h4>📘 Facebook — 16h–18h30</h4>
+            <ul><li>Nam 28–45, interest gia đình/xe máy/ô tô</li></ul>
+          </div>
+        </div>
+
+        <div class="cpp-target">
+          <div class="cpp-label">CPP Target</div>
+          <span class="cpp-badge fb">📘 Facebook &lt; 35,000 VND</span>
+          <span class="cpp-badge gg">🔍 Google &lt; 60,000 VND</span>
+          <span class="cpp-badge tt">📱 TikTok &lt; 35,000 VND</span>
+          <div class="cpp-note">Google &amp; TikTok: áp dụng sau khi cài conversion tracking</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGN 3 -->
+    <div class="card" id="cd3">
+      <div class="card-header">
+        <div class="camp-num">3</div>
+        <div>
+          <h3>Nắng nóng <em style="font-size:12px;color:#94A3B8;font-weight:400">(seasonal)</em></h3>
+          <div style="font-size:11px;color:#94A3B8;margin-top:2px">HCM quanh năm · Miền Trung tháng 4–8 · HN tháng 5–8</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="insight-box">
+          <strong>Insight:</strong> Phòng gội 30Shine = không gian máy lạnh mát lạnh, tối, yên tĩnh — gội sạch mồ hôi + massage đầu vai. <strong>Campaign bán sự thoát khỏi nắng, không chỉ bán kiểu tóc.</strong>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Khu vực</th><th>Thời điểm chạy</th></tr>
+            <tr><td>HCM, Bình Dương, Đồng Nai</td><td>Quanh năm</td></tr>
+            <tr><td>Miền Trung (Đà Nẵng, Huế, Quy Nhơn)</td><td>Tháng 4–8</td></tr>
+            <tr><td>HN và miền Bắc</td><td>Tháng 5–8 chỉ</td></tr>
+          </table>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:14px">
+          <table>
+            <tr><th>Loại</th><th>Nội dung</th></tr>
+            <tr><td><strong>Video thương hiệu</strong></td><td>Transition mạnh: ngoài 38°C chói → bước qua cửa 30Shine → mát tối yên lặng, máy lạnh → nằm xuống giường</td></tr>
+            <tr><td><strong>KOC</strong></td><td>(1) Cooling: "Hôm nay 38 độ, tôi làm điều này và mùa hè không còn tồn tại" (2) Tóc: "Tóc hết xẹp từ ngày làm kiểu uốn texture"</td></tr>
+            <tr><td><strong>Tuyến tranh cãi</strong></td><td>"Tại sao đàn ông Việt chịu đựng nắng thay vì vào đây?"</td></tr>
+            <tr><td><strong>Yếu tố bật lên</strong></td><td>Transition video nắng → mát — format đang viral mạnh trên TikTok</td></tr>
+          </table>
+        </div>
+
+        <div class="channels" style="margin-top:14px">
+          <div class="channel-block gg">
+            <h4>🔍 Google Keywords</h4>
+            <div style="margin-top:6px">
+              <span class="kw-chip">gội đầu mát lạnh gần đây</span>
+              <span class="kw-chip">uốn tóc mùa hè không xẹp</span>
+              <span class="kw-chip">kiểu tóc chịu nắng nam</span>
+              <span class="kw-chip">uốn texture nam [thành phố]</span>
+            </div>
+          </div>
+          <div class="channel-block tt">
+            <h4>📱 TikTok — Transition A/B</h4>
+            <ul><li>Test 3–5 video transition khác nhau</li><li>Scale video completion >40%</li></ul>
+          </div>
+          <div class="channel-block fb">
+            <h4>📘 Facebook</h4>
+            <ul>
+              <li>Outdoor sports + phượt + xe máy</li>
+              <li><strong>Tăng budget ngày >35°C</strong></li>
+              <li>Không chạy HN tháng 10–3</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cpp-target">
+          <div class="cpp-label">CPP Target</div>
+          <span class="cpp-badge fb">📘 Facebook &lt; 35,000 VND</span>
+          <span class="cpp-badge tt">📱 TikTok &lt; 35,000 VND</span>
+          <span class="cpp-badge gg">🔍 Google &lt; 60,000 VND</span>
+          <div class="cpp-note">TikTok &amp; Google: sau khi cài conversion tracking</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGN 4 -->
+    <div class="card" id="cd4">
+      <div class="card-header">
+        <div class="camp-num">4</div>
+        <div>
+          <h3>Uốn Texture — Sợ tóc mỏng/già</h3>
+          <div style="font-size:11px;color:#94A3B8;margin-top:2px">Nam 35–55 tuổi · Tóc mỏng/thưa/bắt đầu hói · Full quốc gia</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="insight-box">
+          <strong>Insight:</strong> Tóc mỏng/hói là nỗi đau thầm lặng của nam 30–55 tuổi. Uốn Texture tạo volume từ chân tóc, che điểm hói — thực hiện trong phòng spa riêng, nằm trên giường massage.
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Loại</th><th>Nội dung</th></tr>
+            <tr><td><strong>Video thương hiệu</strong></td><td>Transformation tự nhiên — không show khuyết điểm trực tiếp. Nhân vật 40 tuổi, sau khi làm: tóc bồng, phong độ hơn</td></tr>
+            <tr><td><strong>KOC</strong></td><td><strong>Bắt buộc KOC 35–50 tuổi, real person.</strong> "Tôi đã tránh uốn tóc 10 năm vì sợ trông kỳ — tới khi thử cái này"</td></tr>
+            <tr><td><strong>Seeding</strong></td><td>Forum đàn ông (Voz, Spiderum), thread "tóc mỏng làm sao?"</td></tr>
+            <tr><td><strong>Yếu tố bật lên</strong></td><td>Credibility over virality — dùng real customer, tuổi thật, story thật</td></tr>
+          </table>
+        </div>
+
+        <div class="channels" style="margin-top:14px">
+          <div class="channel-block gg">
+            <h4>🔍 Google Keywords</h4>
+            <div style="margin-top:6px">
+              <span class="kw-chip">tóc mỏng nên làm gì nam</span>
+              <span class="kw-chip">uốn texture tóc mỏng</span>
+              <span class="kw-chip">kiểu tóc che hói nam</span>
+              <span class="kw-chip">uốn tóc nam 40 tuổi [thành phố]</span>
+            </div>
+          </div>
+          <div class="channel-block fb">
+            <h4>📘 Facebook</h4>
+            <ul><li>Target 35–55 tuổi</li><li>Lookalike khách đã làm uốn</li></ul>
+          </div>
+          <div class="channel-block tt">
+            <h4>📱 TikTok</h4>
+            <ul><li><strong>Target hẹp 35–55</strong></li><li>Không target rộng 18–55</li></ul>
+          </div>
+        </div>
+
+        <div class="cpp-target">
+          <div class="cpp-label">CPP Target</div>
+          <span class="cpp-badge fb">📘 Facebook &lt; 35,000 VND</span>
+          <span class="cpp-badge gg">🔍 Google &lt; 60,000 VND</span>
+          <span class="cpp-badge tt">📱 TikTok &lt; 35,000 VND</span>
+          <div class="cpp-note">TikTok: target audience 35–55 — CPP có thể cao hơn vì audience hẹp hơn, chấp nhận &lt;50,000 VND giai đoạn đầu</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGN 5 -->
+    <div class="card" id="cd5">
+      <div class="card-header">
+        <div class="camp-num">5</div>
+        <div>
+          <h3>Concept Thera Studio</h3>
+          <div style="font-size:11px;color:#94A3B8;margin-top:2px">Chỉ Hà Nội · Chi nhánh có concept Thera Studio · Premium segment</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="insight-box">
+          <strong>Insight:</strong> Không gian như phòng ngủ căn hộ cao cấp — trải nghiệm riêng tư, premium. Khách không tìm "cắt tóc" mà tìm <strong>"me time" chất lượng cao.</strong>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Loại</th><th>Nội dung</th></tr>
+            <tr><td><strong>Video thương hiệu</strong></td><td>Cinematic — quay như clip bất động sản showroom. Không reveal là tiệm tóc trong 15s đầu</td></tr>
+            <tr><td><strong>KOC</strong></td><td>Lifestyle influencer review địa điểm đẹp: "Tôi không biết gọi đây là gì — tiệm tóc? spa? studio riêng tư?"</td></tr>
+            <tr><td><strong>Seeding</strong></td><td>Group "địa điểm đẹp HN", "check-in HN" — seed như địa điểm, không phải tiệm tóc</td></tr>
+            <tr><td><strong>Yếu tố bật lên</strong></td><td>Category create: "grooming studio" — category mới hoàn toàn ở VN</td></tr>
+          </table>
+        </div>
+
+        <div class="channels" style="margin-top:14px">
+          <div class="channel-block gg">
+            <h4>🔍 Google Keywords (HN)</h4>
+            <div style="margin-top:6px">
+              <span class="kw-chip">spa nam cao cấp hà nội</span>
+              <span class="kw-chip">tiệm tóc phòng riêng hà nội</span>
+              <span class="kw-chip">thera studio 30shine</span>
+              <span class="kw-chip">grooming premium nam hà nội</span>
+            </div>
+          </div>
+          <div class="channel-block fb">
+            <h4>📘 Facebook (HN only)</h4>
+            <ul>
+              <li>Income proxy: BĐS + ô tô cao cấp + du lịch QT + golf</li>
+              <li>Lookalike 1–3% từ khách ATV cao nhất tại HN</li>
+              <li>CPM cao hơn (~80–100K VND) — chấp nhận vì ATV cao hơn</li>
+            </ul>
+          </div>
+          <div class="channel-block tt">
+            <h4>📱 TikTok (HN only)</h4>
+            <ul>
+              <li>Interior design + luxury lifestyle</li>
+              <li>Creator: lifestyle/interior influencer</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cpp-target">
+          <div class="cpp-label">CPP Target — Hà Nội</div>
+          <span class="cpp-badge fb">📘 Facebook &lt; 35,000 VND</span>
+          <span class="cpp-badge gg">🔍 Google &lt; 60,000 VND</span>
+          <span class="cpp-badge tt">📱 TikTok &lt; 35,000 VND</span>
+          <div class="cpp-note">Chấp nhận CPP cao hơn nếu ATV (Average Transaction Value) cao hơn average</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGN 6 -->
+    <div class="card" id="cd6">
+      <div class="card-header">
+        <div class="camp-num">6</div>
+        <div>
+          <h3>Tour du lịch thư giãn 45 phút</h3>
+          <div style="font-size:11px;color:#94A3B8;margin-top:2px">Nam bận rộn 28–45 · Đô thị lớn ưu tiên · Video bán hàng + review + ASMR hỗ trợ</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="insight-box">
+          <strong>Insight:</strong> 30Shine đóng gói trải nghiệm escape vào 45 phút — bước ra khỏi ồn ào đô thị, vào không gian tối yên tĩnh, nằm giường massage — <strong>không cần đặt vé, không cần xin nghỉ phép.</strong>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Loại</th><th>Nội dung</th></tr>
+            <tr><td><strong>Video thương hiệu</strong></td><td>Không một từ nào về tóc. Toàn bộ là trải nghiệm cảm giác: âm thanh thay đổi, ánh sáng thay đổi, cơ thể thư giãn. Tagline: "Du lịch không cần đặt vé"</td></tr>
+            <tr><td><strong>Video bán hàng trực tiếp</strong></td><td>Host nói rõ proposition: "Không cần đi spa xa, không cần nghỉ phép. Trong 45 phút ở 30Shine, anh có gội sạch, massage đầu-vai-gáy và nằm giường massage trong phòng riêng."</td></tr>
+            <tr><td><strong>Ảnh/carousel</strong></td><td>Visual hóa "tour 45 phút": check-in chi nhánh → phòng gội riêng → giường massage → bước ra tỉnh táo. Dùng ảnh thật, ít chữ, CTA theo khu vực.</td></tr>
+            <tr><td><strong>KOC</strong></td><td>ASMR review POV: "Tôi đang ở Hà Nội mà cảm giác như không còn ở Hà Nội nữa"</td></tr>
+            <tr><td><strong>Tuyến tranh cãi</strong></td><td>"Du lịch thực sự là thoát được khỏi đầu mình trong 45 phút"</td></tr>
+            <tr><td><strong>Yếu tố bật lên</strong></td><td>Reframe 30Shine = "điểm du lịch ngay trong thành phố"</td></tr>
+          </table>
+        </div>
+
+        <div class="channels" style="margin-top:14px">
+          <div class="channel-block tt">
+            <h4>📱 TikTok — full funnel creative</h4>
+            <ul>
+              <li>Video host nói thẳng lợi ích 45 phút + CTA đặt lịch</li>
+              <li>Review KOC/khách thật sau trải nghiệm</li>
+              <li>ASMR không lời chỉ dùng như nhánh attention test</li>
+            </ul>
+          </div>
+          <div class="channel-block fb">
+            <h4>📘 Facebook</h4>
+            <ul><li>Nam 28–45, đô thị lớn</li></ul>
+          </div>
+        </div>
+
+        <div class="cpp-target">
+          <div class="cpp-label">CPP Target</div>
+          <span class="cpp-badge tt">📱 TikTok &lt; 35,000 VND</span>
+          <span class="cpp-badge fb">📘 Facebook &lt; 35,000 VND</span>
+          <div class="cpp-note">TikTok: sau khi setup Conversions campaign</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGN 7 -->
+    <div class="card" id="cd7">
+      <div class="card-header">
+        <div class="camp-num">7</div>
+        <div>
+          <h3>Nâng cấp phong độ</h3>
+          <div style="font-size:11px;color:#94A3B8;margin-top:2px">Full quốc gia · Tăng budget mùa cưới (T9–10) &amp; tuyển dụng (T1–3)</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="insight-box">
+          <strong>Insight:</strong> Có những dịp diện mạo quyết định 50% kết quả: phỏng vấn, gặp đối tác, đám cưới. 30Shine = vào tay không, ra tay đầy — <strong>cắt + nhuộm + uốn + cạo râu trong một lần.</strong>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Loại</th><th>Nội dung</th></tr>
+            <tr><td><strong>Video thương hiệu</strong></td><td>Nhân vật vào 30Shine, ra đi phỏng vấn → kết quả là cuộc phỏng vấn thành công. Bán outcome, không bán vanity</td></tr>
+            <tr><td><strong>KOC</strong></td><td>"Trước buổi phỏng vấn quan trọng nhất đời tôi, tôi làm điều này"</td></tr>
+            <tr><td><strong>Tuyến tranh cãi</strong></td><td>"Ngoại hình có quyết định 50% thành công không?"</td></tr>
+            <tr><td><strong>Yếu tố bật lên</strong></td><td>Timing precision — right message đúng dịp → conversion rate tối đa</td></tr>
+          </table>
+        </div>
+
+        <div class="channels" style="margin-top:14px">
+          <div class="channel-block gg">
+            <h4>🔍 Google Keywords</h4>
+            <div style="margin-top:6px">
+              <span class="kw-chip">cắt tóc trước phỏng vấn</span>
+              <span class="kw-chip">làm tóc đi đám cưới nam</span>
+              <span class="kw-chip">nâng cấp diện mạo nam giới</span>
+              <span class="kw-chip">cắt nhuộm uốn combo gần đây</span>
+            </div>
+          </div>
+          <div class="channel-block fb">
+            <h4>📘 Facebook</h4>
+            <ul><li>Budget tăng mùa cưới tháng 9–10</li><li>Budget tăng mùa tuyển dụng tháng 1–3</li></ul>
+          </div>
+        </div>
+
+        <div class="cpp-target">
+          <div class="cpp-label">CPP Target</div>
+          <span class="cpp-badge gg">🔍 Google &lt; 60,000 VND</span>
+          <span class="cpp-badge fb">📘 Facebook &lt; 35,000 VND</span>
+          <div class="cpp-note">Tăng budget mùa cưới (T9–10) và mùa tuyển dụng (T1–3) — CPP có thể cao hơn trong high season, OK nếu ROAS ≥2x</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGN 8 -->
+    <div class="card" id="cd8">
+      <div class="card-header">
+        <div class="camp-num">8</div>
+        <div>
+          <h3>Trẻ hoá diện mạo — Skincare + SC</h3>
+          <div style="font-size:11px;color:#94A3B8;margin-top:2px">Nam 40–60 tuổi · Tóc bạc &amp; nếp nhăn · Full quốc gia</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="insight-box">
+          <strong>Insight:</strong> Tóc bạc, tóc xẹp, da xỉn và nếp nhăn là những điểm làm nam giới trông mệt và già hơn tuổi thật. 30Shine xử lý theo combo diện mạo: <strong>tóc gọn/trẻ hơn + chăm da trong phòng spa riêng.</strong>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Loại</th><th>Nội dung</th></tr>
+            <tr><td><strong>Video bán hàng trực tiếp</strong></td><td>Host nói rõ: "Trẻ hơn không chỉ là nhuộm tóc. Với nam 40+, tóc gọn màu tự nhiên + da sạch, sáng hơn mới là thứ làm mặt nhìn tỉnh và phong độ."</td></tr>
+            <tr><td><strong>Demo dịch vụ</strong></td><td>Quay 2 nhánh trong cùng trải nghiệm: tư vấn tóc/phủ bạc nếu cần → chăm da/làm sạch/thư giãn trong phòng riêng. Không biến thành nội dung làm đẹp quá nữ tính.</td></tr>
+            <tr><td><strong>Ảnh/carousel</strong></td><td>Carousel 4 frame: tóc bạc/da xỉn → tóc gọn màu tự nhiên → da sạch/sáng hơn → tổng thể phong độ hơn.</td></tr>
+            <tr><td><strong>KOC</strong></td><td><strong>Bắt buộc người thật 40–55 tuổi.</strong> "Bạn bè cứ nghĩ tôi kém họ 5–7 tuổi — tôi không làm gì đặc biệt ngoài điều này"</td></tr>
+            <tr><td><strong>Tuyến tranh cãi</strong></td><td>"Đàn ông ngoài 40 chăm da và xử lý tóc bạc có phải làm màu không?"</td></tr>
+            <tr><td><strong>Yếu tố bật lên</strong></td><td>Credibility gate: số liệu thật, review thật, tuổi thật</td></tr>
+          </table>
+        </div>
+
+        <div class="channels" style="margin-top:14px">
+          <div class="channel-block gg">
+            <h4>🔍 Google Keywords</h4>
+            <div style="margin-top:6px">
+              <span class="kw-chip">nhuộm tóc bạc nam gần đây</span>
+              <span class="kw-chip">tóc bạc sớm phải làm gì</span>
+              <span class="kw-chip">trẻ hóa diện mạo nam</span>
+              <span class="kw-chip">nhuộm phủ bạc uy tín</span>
+              <span class="kw-chip">chăm sóc da mặt nam gần đây</span>
+              <span class="kw-chip">facial nam 40 tuổi</span>
+            </div>
+          </div>
+          <div class="channel-block fb">
+            <h4>📘 Facebook</h4>
+            <ul><li>Target 40–58 tuổi</li><li>Creative: trước/sau tổng thể tóc + da, không chỉ màu tóc</li><li>Tối cuối tuần khi rảnh scroll</li></ul>
+          </div>
+        </div>
+
+        <div class="cpp-target">
+          <div class="cpp-label">CPP Target</div>
+          <span class="cpp-badge fb">📘 Facebook &lt; 35,000 VND</span>
+          <span class="cpp-badge gg">🔍 Google &lt; 60,000 VND</span>
+          <div class="cpp-note">Google: sau khi cài conversion tracking đặt lịch</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGN 9 -->
+    <div class="card" id="cd9">
+      <div class="card-header">
+        <div class="camp-num">9</div>
+        <div>
+          <h3>Ngứa tai — dịch vụ add-on dễ bán</h3>
+          <div style="font-size:11px;color:#94A3B8;margin-top:2px">Full quốc gia · Pilot trước, đánh full sau khi có data · FB: remarketing only</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="insight-box">
+          <strong>Insight:</strong> Vệ sinh tai là dịch vụ attach-on — khách đang nằm trên giường massage sau khi gội, trong phòng tối yên tĩnh, là điều kiện lý tưởng để cross-sell.
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Loại</th><th>Nội dung</th></tr>
+            <tr><td><strong>Video bán hàng trực tiếp</strong></td><td>Host/barber giải thích: "Nếu anh hay ngứa tai, khó chịu sau khi đội mũ bảo hiểm hoặc dùng tai nghe nhiều, có thể thêm vệ sinh tai khi đang nằm gội thư giãn tại 30Shine."</td></tr>
+            <tr><td><strong>Demo dịch vụ</strong></td><td>Quay sạch, gọn, tránh hình ảnh quá nhạy cảm. Tập trung vào thao tác chuyên nghiệp, cảm giác dễ chịu và bối cảnh phòng gội.</td></tr>
+            <tr><td><strong>Ảnh/carousel</strong></td><td>Carousel giáo dục: dấu hiệu khó chịu → vệ sinh tai chuyên nghiệp → add-on khi gội đầu → CTA hỏi chi nhánh gần nhất.</td></tr>
+            <tr><td><strong>TikTok attention test</strong></td><td>ASMR vệ sinh tai là một nhánh viral, <strong>test organic trước (≥10K views), boost sau</strong>. Không dùng làm toàn bộ chiến dịch.</td></tr>
+            <tr><td><strong>Yếu tố bật lên</strong></td><td>Add-on logic sau gội/massage: khách đang thư giãn sẵn, dễ đồng ý nâng cấp nếu nội dung giải thích rõ lợi ích.</td></tr>
+          </table>
+        </div>
+
+        <div class="channels" style="margin-top:14px">
+          <div class="channel-block gg">
+            <h4>🔍 Google Keywords</h4>
+            <div style="margin-top:6px">
+              <span class="kw-chip">lấy ráy tai gần đây</span>
+              <span class="kw-chip">vệ sinh tai chuyên nghiệp</span>
+              <span class="kw-chip">tai ngứa phải làm gì</span>
+              <span class="kw-chip">lấy ráy tai an toàn hcm</span>
+            </div>
+          </div>
+          <div class="channel-block tt">
+            <h4>📱 TikTok — mix bán hàng + ASMR test</h4>
+            <ul>
+              <li>Direct sales video: giải thích add-on, lợi ích, CTA hỏi chi nhánh</li>
+              <li>Demo sạch, chuyên nghiệp; tập trung vào bối cảnh add-on sau gội/massage</li>
+              <li>ASMR: Organic view ≥10K/video <strong>trước khi boost</strong></li>
+              <li>Comment hỏi địa chỉ ≥20/10K views</li>
+            </ul>
+          </div>
+          <div class="channel-block fb">
+            <h4>📘 Facebook</h4>
+            <ul><li><strong>Remarketing only</strong> — không chạy cold</li></ul>
+          </div>
+        </div>
+
+        <div class="cpp-target">
+          <div class="cpp-label">CPP Target</div>
+          <span class="cpp-badge fb">📘 FB Remarketing &lt; 35,000 VND</span>
+          <span class="cpp-badge tt">📱 TikTok &lt; 35,000 VND</span>
+          <span class="cpp-badge gg">🔍 Google &lt; 60,000 VND</span>
+          <div class="cpp-note">TikTok: sau khi setup Conversions campaign | Google: sau khi cài tracking</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: V4 SETUP -->
+  <section class="section" id="v4">
+    <div class="section-title"><div class="sec-num">5</div> Setup kênh chi tiết — V4 (Data-driven)</div>
+
+    <div class="card">
+      <div class="card-header"><div class="camp-num">1</div><h3>Nghỉ trưa — Chi tiết setup</h3></div>
+      <div class="card-body">
+        <div class="channels">
+          <div class="channel-block gg">
+            <h4>🔍 Google Ads</h4>
+            <ul>
+              <li>Campaign type: Search</li>
+              <li>Location: Radius 1.5km quanh chi nhánh VP</li>
+              <li>Ad schedule: 10:00–13:30</li>
+              <li>Extensions: Location + Callout ("Không cần đặt lịch")</li>
+              <li>Bidding: Target CPA sau khi có đủ data</li>
+            </ul>
+          </div>
+          <div class="channel-block tt">
+            <h4>📱 TikTok BFI-S</h4>
+            <ul>
+              <li>Objective: Video Views → chuyển Conversions sau cài tracking</li>
+              <li>Audience: Nam, 24–40, HCM/HN/Đà Nẵng</li>
+              <li>Interest: Lifestyle + Health + Wellness</li>
+              <li>Creative: Direct sales + demo + KOC review + ASMR/POV attention test</li>
+            </ul>
+          </div>
+          <div class="channel-block fb">
+            <h4>📘 Facebook</h4>
+            <ul>
+              <li>Objective: Purchase (ROAS 11.83x benchmark)</li>
+              <li>Audience: Nam 24–40, radius 1.5km VP</li>
+              <li>Interest: Office + Coffee + Productivity</li>
+              <li>Exclusion: Custom audience khách đã mua</li>
+              <li><strong>Frequency cap: ≤4 lần/tuần/người</strong></li>
+              <li>Creative: Video mới hoàn toàn (freq 7.23 cần refresh)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cpp-target">
+          <div class="cpp-label">CPP Target</div>
+          <span class="cpp-badge fb">📘 Facebook &lt; 35,000 VND</span>
+          <span class="cpp-badge gg">🔍 Google &lt; 60,000 VND</span>
+          <span class="cpp-badge tt">📱 TikTok &lt; 35,000 VND</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="camp-num">3</div><h3>Nắng nóng — Chi tiết setup</h3></div>
+      <div class="card-body">
+        <div class="channels">
+          <div class="channel-block fb">
+            <h4>📘 Facebook</h4>
+            <ul>
+              <li>Nam 20–40, Interest outdoor sports + phượt + xe máy</li>
+              <li><strong>Seasonal rule: Tăng budget ngày dự báo >35°C</strong></li>
+              <li>Không chạy HN tháng 10–3</li>
+            </ul>
+          </div>
+          <div class="channel-block tt">
+            <h4>📱 TikTok BFI-S</h4>
+            <ul>
+              <li>Format: Transition video (nắng nóng → mát lạnh)</li>
+              <li>Test A/B: 3–5 video transition khác nhau cùng lúc</li>
+              <li>Scale video completion >40%</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cpp-target">
+          <div class="cpp-label">CPP Target</div>
+          <span class="cpp-badge fb">📘 Facebook &lt; 35,000 VND</span>
+          <span class="cpp-badge tt">📱 TikTok &lt; 35,000 VND</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="camp-num">5</div><h3>Thera Studio — Chi tiết setup (HN only)</h3></div>
+      <div class="card-body">
+        <div class="channels">
+          <div class="channel-block fb">
+            <h4>📘 Facebook (HN only)</h4>
+            <ul>
+              <li>Location: Hà Nội only</li>
+              <li>Nam 28–45, Interest luxury: BĐS + ô tô cao cấp + du lịch QT + golf</li>
+              <li>Lookalike 1–3%: Từ khách ATV cao nhất tại HN</li>
+              <li>CPM ~80–100K VND — chấp nhận vì ATV cao hơn</li>
+            </ul>
+          </div>
+          <div class="channel-block tt">
+            <h4>📱 TikTok (HN only)</h4>
+            <ul>
+              <li>Interest: interior design + luxury lifestyle + architecture</li>
+              <li>Creator: lifestyle/interior influencer</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cpp-target">
+          <div class="cpp-label">CPP Target — Hà Nội</div>
+          <span class="cpp-badge fb">📘 Facebook &lt; 35,000 VND</span>
+          <span class="cpp-badge gg">🔍 Google &lt; 60,000 VND</span>
+          <span class="cpp-badge tt">📱 TikTok &lt; 35,000 VND</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: KPI -->
+  <section class="section" id="kpi">
+    <div class="section-title"><div class="sec-num">6</div> KPI &amp; Chỉ số đo lường</div>
+
+    <div class="sub-title">Thang đo CPP — Facebook</div>
+    <div class="card">
+      <div class="card-body">
+        <div class="cpp-scale">
+          <div class="scale-row">
+            <div class="scale-bar s4">TỐT</div>
+            <div class="scale-label"><strong>&lt; 35,000 VND</strong></div>
+            <div class="scale-action">→ Duy trì hoặc tăng budget</div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-bar s3">OK</div>
+            <div class="scale-label">35,000 – 100,000 VND</div>
+            <div class="scale-action">→ Theo dõi, tối ưu dần</div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-bar s2">XEM LẠI</div>
+            <div class="scale-label">100,000 – 200,000 VND</div>
+            <div class="scale-action">→ Giảm budget, đổi creative/audience</div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-bar s1">TẮT</div>
+            <div class="scale-label">&gt; 200,000 VND</div>
+            <div class="scale-action">→ Đang lỗ so với chuẩn 30Shine</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title">Thang đo CPP — Google Ads</div>
+    <div class="card">
+      <div class="card-body">
+        <div class="cpp-scale">
+          <div class="scale-row">
+            <div class="scale-bar s4">TỐT</div>
+            <div class="scale-label"><strong>&lt; 60,000 VND</strong></div>
+            <div class="scale-action">→ Đạt chuẩn</div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-bar s2">XEM LẠI</div>
+            <div class="scale-label">60,000 – 150,000 VND</div>
+            <div class="scale-action">→ Theo dõi thêm</div>
+          </div>
+          <div class="scale-row">
+            <div class="scale-bar s1">TẮT</div>
+            <div class="scale-label">&gt; 150,000 VND</div>
+            <div class="scale-action">→ Tắt / tối ưu bidding</div>
+          </div>
+        </div>
+        <div class="warn-box" style="margin-top:12px;font-size:12.5px">
+          ⚠️ Google hiện chỉ track micro-conversion. <strong>Sau khi cài conversion tracking đặt lịch,</strong> target &lt; 60,000 VND/lượt đặt.
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title">Bảng KPI đầy đủ theo kênh</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Kênh</th><th>Chỉ số</th><th>Baseline 30Shine</th><th>Target chuẩn</th><th>Hành động nếu dưới</th></tr>
+        <tr><td>Facebook</td><td>CPM</td><td>19,398 VND</td><td>≤ 40,000 VND</td><td>Audience quá hẹp → mở rộng</td></tr>
+        <tr><td>Facebook</td><td>CTR</td><td>1.70%</td><td>≥ 2.5%</td><td>Đổi creative — freq 7.23 cần refresh</td></tr>
+        <tr><td>Facebook</td><td><strong>CPP ⭐</strong></td><td><strong>19,219 VND</strong></td><td><strong style="color:var(--green)">&lt; 35,000 VND</strong></td><td>35–200K: tối ưu; &gt;200K: tắt</td></tr>
+        <tr><td>Facebook</td><td><strong>ROAS ⭐</strong></td><td><strong>11.83x</strong></td><td><strong style="color:var(--green)">≥ 2x</strong></td><td>Dưới 1x: tắt campaign</td></tr>
+        <tr><td>Facebook</td><td>Lượt mua</td><td>27,489/30 ngày</td><td>Theo target tháng</td><td>So với tháng trước</td></tr>
+        <tr><td>Facebook</td><td>Frequency</td><td>7.23 (đang cao)</td><td>≤ 4</td><td>Set frequency cap trong ad set</td></tr>
+        <tr><td>Facebook</td><td>Video 100% completion</td><td>0.14% impressions</td><td>≥ 1%</td><td>Hook 3 giây đầu chưa mạnh</td></tr>
+        <tr><td>TikTok</td><td>CPM</td><td>15,256 VND</td><td>≤ 20,000 VND</td><td>Expand audience hoặc Spark Ads</td></tr>
+        <tr><td>TikTok</td><td>Avg video play</td><td>5–7.3 giây</td><td>≥ 7 giây</td><td>Cắt lại hook 3s đầu</td></tr>
+        <tr><td>TikTok</td><td><strong>CPP ⭐</strong></td><td>Chưa có data</td><td><strong style="color:var(--green)">&lt; 35,000 VND</strong></td><td>Cần setup conversion campaign trước</td></tr>
+        <tr><td>Google</td><td>CTR Search</td><td>5% (Gội đầu massage)</td><td>≥ 3%</td><td>Sửa ad copy trước khi đổi keyword</td></tr>
+        <tr><td>Google</td><td>CPC</td><td>332 VND (best)</td><td>≤ 1,500 VND</td><td>Quality Score thấp → sửa landing page</td></tr>
+        <tr><td>Google</td><td>CPA micro (Maps)</td><td>2,195–18,711 VND</td><td>≤ 15,000 VND</td><td>Tối ưu bidding</td></tr>
+        <tr><td>Google</td><td><strong>CPP thực ⭐</strong></td><td>Chưa tracking</td><td><strong style="color:var(--green)">&lt; 60,000 VND</strong></td><td>Cài conversion tag trước khi đặt target</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">KPI từng chiến dịch</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Chiến dịch</th><th>KPI chính</th><th>KPI phụ (CPP)</th><th>Nguồn data</th></tr>
+        <tr><td>Nghỉ trưa</td><td>Khách khung 11h–13h30 tăng ≥15%</td><td>CPP FB &lt;35K · Google &lt;60K</td><td>CRM + Windsor</td></tr>
+        <tr><td>Tan tầm</td><td>Khách khung 17h–20h tăng ≥10%</td><td>CPP FB &lt;35K · Google &lt;60K</td><td>CRM + Windsor</td></tr>
+        <tr><td>Nắng nóng</td><td>Lượt uốn tháng hè +20% vs tháng thường</td><td>CPP FB &lt;35K · TikTok &lt;35K</td><td>CRM + Windsor</td></tr>
+        <tr><td>Uốn tóc mỏng</td><td>Khách new dịch vụ uốn tăng</td><td>CPP FB &lt;35K · TikTok &lt;35K</td><td>CRM + Windsor</td></tr>
+        <tr><td>Thera Studio</td><td>ATV tại Thera branches tăng</td><td>CPP FB &lt;35K (HN)</td><td>CRM</td></tr>
+        <tr><td>Tour thư giãn</td><td>Booking combo tăng</td><td>CPP TikTok &lt;35K · FB &lt;35K</td><td>CRM + Windsor</td></tr>
+        <tr><td>Nâng cấp phong độ</td><td>ATV, % khách ≥3 dịch vụ/lượt</td><td>CPP Google &lt;60K · FB &lt;35K</td><td>CRM + Windsor</td></tr>
+        <tr><td>Trẻ hoá SC</td><td>Khách combo tóc + chăm da nhóm 40+ tăng</td><td>CPP FB &lt;35K · Google &lt;60K · ATV combo tăng</td><td>CRM + Windsor</td></tr>
+        <tr><td>Ngứa tai</td><td>Attach rate dịch vụ tai ≥20%</td><td>CPP FB remarketing &lt;35K</td><td>CRM + Windsor</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-title">Cách dùng Windsor để check content</div>
+    <div class="channels">
+      <div class="channel-block fb">
+        <h4>📘 Facebook — 671545627449956</h4>
+        <ul>
+          <li>Group by <code>campaign</code> + <code>ad_name</code></li>
+          <li>Xem: <code>video_p100_watched_actions_video_view</code> / <code>impressions</code></li>
+          <li>Xem: <code>actions_omni_purchase</code> + <code>cost_per_action_type_omni_purchase</code></li>
+          <li>CPP &lt;35K: scale · CPP &gt;200K: tắt</li>
+        </ul>
+      </div>
+      <div class="channel-block tt">
+        <h4>📱 TikTok — 7628820059174518801</h4>
+        <ul>
+          <li>Group by <code>campaign_name</code> + <code>ad_name</code></li>
+          <li>Xem: <code>average_video_play</code></li>
+          <li>Xem: <code>cash_spend</code> + <code>conversion</code> → CPP</li>
+        </ul>
+      </div>
+      <div class="channel-block gg">
+        <h4>🔍 Google Ads — 147-343-6035</h4>
+        <ul>
+          <li>Group by <code>campaign_name</code> + <code>keyword_text</code></li>
+          <li>Xem: <code>ctr</code>, <code>average_cpc</code>, <code>conversions</code></li>
+          <li>Keyword CTR &lt;2%: xem lại ad copy</li>
+          <li>CPC &gt;2,000 VND: check Quality Score</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: GAP -->
+  <section class="section" id="gap">
+    <div class="section-title"><div class="sec-num">!</div> Gap cần xử lý ngay</div>
+
+    <div class="priority-item">
+      <div class="priority-num">1</div>
+      <div class="priority-content">
+        <h4>Cài Google Ads conversion tracking đặt lịch</h4>
+        <p>Campaign "Gội đầu giường massage" CTR 5%, CPC 332 VND đang chạy tốt nhưng không biết bao nhiêu click chuyển thành khách thực tế. Cần gắn Google Ads conversion tag vào trang xác nhận đặt lịch. → Mới đặt được target CPP &lt;60,000 VND.</p>
+      </div>
+    </div>
+
+    <div class="priority-item">
+      <div class="priority-num">2</div>
+      <div class="priority-content">
+        <h4>Setup TikTok Conversions campaign</h4>
+        <p>TikTok BFI-S hiện chỉ chạy view ($3,654/tháng, 6M impressions, 0 conversions). Cần thêm 1 campaign mục tiêu Conversions để bắt đầu thu thập CPP benchmark. Không có CPP data = không thể tối ưu TikTok theo mục tiêu kinh doanh.</p>
+      </div>
+    </div>
+
+    <div class="priority-item">
+      <div class="priority-num">3</div>
+      <div class="priority-content">
+        <h4>Facebook frequency cap</h4>
+        <p>Main acquisition campaign frequency = <strong>7.23</strong> (quá cao). Campaign mới cần: creative hoàn toàn mới + audience mới hoặc lookalike mở rộng + set frequency cap ≤4 trong ad set settings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="section">
+    <div class="sub-title">Ghi chú nguồn data</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Dữ liệu</th><th>Nguồn</th><th>Truy cập</th></tr>
+        <tr><td>Facebook performance</td><td>Windsor.ai → Facebook (671545627449956)</td><td>Real-time</td></tr>
+        <tr><td>TikTok performance</td><td>Windsor.ai → TikTok (7628820059174518801)</td><td>Real-time</td></tr>
+        <tr><td>Google Ads performance</td><td>Windsor.ai → Google Ads (147-343-6035)</td><td>Real-time</td></tr>
+        <tr><td>30shine.com traffic</td><td>SimilarWeb</td><td>Estimate, ~30 ngày delay</td></tr>
+        <tr><td>Vietnam FB CPM baseline</td><td>ADCostly</td><td>Market average</td></tr>
+        <tr><td>TikTok CPM baseline</td><td>Lebesgue 2026</td><td>Global average</td></tr>
+        <tr><td>Brand awareness</td><td>Simple Tech Investment 2021</td><td>Có thể outdated</td></tr>
+        <tr><td>Male grooming market</td><td>KenResearch</td><td>Market research</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <div class="doc-footer">
+    Tài liệu được tổng hợp bởi Claude Code — Bùi Thị Huế, 30Shine Ads Performance &nbsp;|&nbsp; Cập nhật lần cuối: 2026-05-29
+  </div>
+
+</main>
+
+<script>
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id], div[id^="cd"]');
+  const links = document.querySelectorAll('.sidebar a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    links.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
